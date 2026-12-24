@@ -265,7 +265,7 @@ This project was developed to demonstrate practical experience in:
 
 **ESMAIL ALFAHAD**
 
-Flutter Developer
+Flutter Developer | Mobile Developer
 
 - LinkedIn: www.linkedin.com/in/esmail-alfahad
 
