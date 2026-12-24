@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:mysen/core/constant.dart';
+import 'package:mysen/core/error.dart';
 import 'package:mysen/core/my_form_textfiled.dart';
 
 import 'dart:ui' as ui;
@@ -223,24 +224,7 @@ class _AppointmetDialogState extends ConsumerState<AppointmetDialog> {
                       OutlinedButton(
                         style: context.outlinedButtonStyle,
                         onPressed: () async {
-                          if (!formKeyAppointment.currentState!.validate()) {
-                            return;
-                          }
-                          final teethSelected = ref.read(teehtProvider);
-                          final appointment = Appointment(
-                            timeAppointment: getAppointmentDateProvider,
-                            payPrice: int.parse(payPriceController.text.trim()),
-                            treatmentCaseID: widget.treatmentCase.id,
-                            teethSelected: teethSelected,
-                            id: '',
-                            doctorPatientID: widget.dp.id,
-                          );
-                          await ref
-                              .read(appointmentProvider.notifier)
-                              .addppointment(appointment);
-                          if (context.mounted) {
-                            Navigator.of(context).pop();
-                          }
+                          addAppointment(getAppointmentDateProvider, context);
                         },
                         child: Text(context.tr.done, style: context.bodyMeduim),
                       ).loading(
@@ -254,5 +238,33 @@ class _AppointmetDialogState extends ConsumerState<AppointmetDialog> {
         ),
       ),
     );
+  }
+
+  Future<void> addAppointment(
+    DateTime getAppointmentDateProvider,
+    BuildContext context,
+  ) async {
+    if (!formKeyAppointment.currentState!.validate()) {
+      return;
+    }
+    if (!await InternetService().checkNow()) {
+      if (context.mounted) {
+        ErrorHndel.handleError(ErrorType.internet, context);
+      }
+      return;
+    }
+    final teethSelected = ref.read(teehtProvider);
+    final appointment = Appointment(
+      timeAppointment: getAppointmentDateProvider,
+      payPrice: int.parse(payPriceController.text.trim()),
+      treatmentCaseID: widget.treatmentCase.id,
+      teethSelected: teethSelected,
+      id: '',
+      doctorPatientID: widget.dp.id,
+    );
+    await ref.read(appointmentProvider.notifier).addppointment(appointment);
+    if (context.mounted) {
+      Navigator.of(context).pop();
+    }
   }
 }

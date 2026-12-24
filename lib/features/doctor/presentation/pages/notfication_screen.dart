@@ -103,11 +103,32 @@ class Notfictionscreen extends ConsumerWidget {
           return RefreshIndicator(
             color: context.primaryContainer,
             onRefresh: () async {
-              ref.invalidate(requestReservationProvider);
-              MessageHandle.handleMessage(MessageType.refresh, context);
+              if (!await InternetService().checkNow()) {
+                if (context.mounted) {
+                  ErrorHndel.handleError(ErrorType.internet, context);
+                }
+                return;
+              }
+              if (context.mounted) {
+                ref.invalidate(requestReservationProvider);
+
+                MessageHandle.handleMessage(MessageType.refresh, context);
+              }
             },
             child: requests.isEmpty
-                ? const DataEmbity()
+                ? LayoutBuilder(
+                    builder: (context, constraints) {
+                      return ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        children: [
+                          SizedBox(
+                            height: constraints.maxHeight,
+                            child: const DataEmbity(),
+                          ),
+                        ],
+                      );
+                    },
+                  )
                 : ListView.builder(
                     itemCount: requests.length,
                     itemBuilder: (BuildContext context, int index) {

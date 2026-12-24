@@ -45,7 +45,7 @@ class AppointmentModel extends Appointment {
       'id': id,
       'treatmentCaseID': treatmentCaseID,
       'doctorPatientID': doctorPatientID,
-      'timeAppointment': timeAppointment.toIso8601String(),
+      'timeAppointment': timeAppointment.toUtc().toIso8601String(),
       'payPrice': payPrice,
       'teethSelected': jsonEncode(teethSelected),
     };
@@ -72,7 +72,7 @@ class AppointmentModel extends Appointment {
       id: map['id'] as String,
       treatmentCaseID: map['treatmentCaseID'] as String,
       doctorPatientID: map['doctorPatientID'] as String,
-      timeAppointment: DateTime.parse(map['timeAppointment']),
+      timeAppointment: DateTime.parse(map['timeAppointment']).toLocal(),
       teethSelected: map['teethSelected'] != null
           ? List<Map<String, dynamic>>.from(
               (jsonDecode(map['teethSelected']) as List),

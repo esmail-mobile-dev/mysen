@@ -63,9 +63,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       locale: Locale(language),
 
       theme: AppTheme.light(scheme: scheme),
-
-      // darkTheme: AppTheme.dark(scheme: scheme),
-      themeMode: ThemeMode.system,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: appRouter,

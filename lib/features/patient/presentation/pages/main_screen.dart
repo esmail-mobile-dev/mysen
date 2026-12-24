@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mysen/core/constant.dart';
 import 'package:mysen/core/provider/providers.dart';
 import 'package:mysen/core/utiles.dart';
-import 'package:mysen/core/widget/data_embity.dart';
 import 'package:mysen/core/widget/error_widget.dart';
 import 'package:mysen/features/doctor/domain/entities/doctor.dart';
 import 'package:mysen/features/doctor/presentation/controllers/dependecies.dart';
@@ -155,12 +154,8 @@ class _MainScreenState extends ConsumerState<MainScreen> {
     final getdoctorsProvider = ref.watch(doctorsProvider);
     return Scaffold(
       backgroundColor: context.primarycolor,
-
       body: getdoctorsProvider.when(
         data: (data) {
-          if (data.isEmpty) {
-            return const DataEmbity();
-          }
           getNotifications(data);
           return Directionality(
             textDirection: TextDirection.ltr,

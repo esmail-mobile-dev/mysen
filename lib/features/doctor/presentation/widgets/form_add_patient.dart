@@ -106,13 +106,24 @@ class _FormAddpatientState extends State<FormAddpatient> {
     );
   }
 
-  void addPatient(WidgetRef ref, BuildContext contex) async {
+  void addPatient(WidgetRef ref, BuildContext context) async {
     if (!formKey.currentState!.validate()) return;
     final dp = await ref.read(doctorPatientProvider.future);
     if (dp.any((e) => e.patientphone == phoneController.text.trim())) {
-      if (contex.mounted) {
-        MessageHandle.handleMessage(MessageType.patientExist, contex);
+      if (context.mounted) {
+        Navigator.of(context).pop();
+
+        MessageHandle.handleMessage(MessageType.patientExist, context);
       }
+      return;
+    }
+    if (!await InternetService().checkNow()) {
+      if (context.mounted) {
+        Navigator.of(context).pop();
+
+        ErrorHndel.handleError(ErrorType.internet, context);
+      }
+
       return;
     }
     final doctorPatientNotfir = ref.read(doctorPatientProvider.notifier);
@@ -152,8 +163,10 @@ class _FormAddpatientState extends State<FormAddpatient> {
         ),
       );
       clearController();
-      if (contex.mounted) {
-        MessageHandle.handleMessage(MessageType.add, contex);
+      if (context.mounted) {
+        Navigator.of(context).pop();
+
+        MessageHandle.handleMessage(MessageType.add, context);
       }
 
       return;
@@ -164,8 +177,10 @@ class _FormAddpatientState extends State<FormAddpatient> {
         isDeletePatient: patient.userID == null,
       ),
     );
-    if (contex.mounted) {
-      MessageHandle.handleMessage(MessageType.add, contex);
+    if (context.mounted) {
+      Navigator.of(context).pop();
+
+      MessageHandle.handleMessage(MessageType.add, context);
     }
     clearController();
   }

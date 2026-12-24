@@ -25,11 +25,31 @@ class BodyPatient extends StatelessWidget {
               return RefreshIndicator(
                 color: context.primaryContainer,
                 onRefresh: () async {
-                  ref.invalidate(doctorPatientProvider);
-                  MessageHandle.handleMessage(MessageType.refresh, context);
+                  if (!await InternetService().checkNow()) {
+                    if (context.mounted) {
+                      ErrorHndel.handleError(ErrorType.internet, context);
+                    }
+                    return;
+                  }
+                  if (context.mounted) {
+                    ref.invalidate(doctorPatientProvider);
+                    MessageHandle.handleMessage(MessageType.refresh, context);
+                  }
                 },
                 child: data.isEmpty
-                    ? const DataEmbity()
+                    ? LayoutBuilder(
+                        builder: (context, constraints) {
+                          return ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: [
+                              SizedBox(
+                                height: constraints.maxHeight,
+                                child: const DataEmbity(),
+                              ),
+                            ],
+                          );
+                        },
+                      )
                     : ListView.builder(
                         itemCount: data.length,
                         itemBuilder: (BuildContext context, int index) {

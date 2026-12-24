@@ -23,7 +23,7 @@ class _StartscreenState extends State<Startscreen>
     super.initState();
 
     Future.delayed(const Duration(seconds: 1), () async {
-      await Future.delayed(const Duration(milliseconds: 2500));
+      await Future.delayed(const Duration(milliseconds: 1500));
       setState(() {
         color = whitecolor;
         isWhite = true;
@@ -81,11 +81,7 @@ class _StartscreenState extends State<Startscreen>
                         )
                         .animate()
                         .then(delay: const Duration(seconds: 1))
-                        .fadeIn()
-                        .then(delay: const Duration(seconds: 1))
-                        .slideY(begin: -0.1, end: .1)
-                        .then()
-                        .slideY(begin: .1, end: -0.1),
+                        .fadeIn(),
                   ],
                 ),
               ),

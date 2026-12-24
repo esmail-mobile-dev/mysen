@@ -46,7 +46,6 @@ class AppointmentList extends ConsumerWidget {
             .toList();
 
         return Column(
-          spacing: context.spacing,
           children: [
             Stack(
               alignment: Alignment.center,

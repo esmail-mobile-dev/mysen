@@ -70,10 +70,14 @@ class AppointmentDays extends StatelessWidget {
                             Utils.showMyDialog(
                               color: blackcolor.withAlpha(200),
                               context: context,
-                              child: const TeethFlowchart(
+                              child: TeethFlowchart(
                                 isButtonAddTeeth: false,
                                 isWidgetTeeth: false,
-                                teethSelected: [],
+                                teethSelected:
+                                    appointmentWithPatient
+                                        .appointment
+                                        .teethSelected ??
+                                    [],
                               ),
                             );
                           },

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mysen/core/constant.dart';
-import 'package:mysen/core/utiles.dart';
+import 'package:mysen/core/provider/providers.dart';
 import 'package:mysen/features/patient/data/datasources/patient_local_data_source.dart';
 import 'package:mysen/features/patient/data/datasources/patient_remote_data_sorce.dart';
 import 'package:mysen/features/patient/data/repositories/patient_repository.dart';
@@ -25,9 +25,6 @@ final patientLocalDataSourceProvider = Provider<PatientLocalDataSource>(
   (ref) => PatientLocalDataSource(),
 );
 
-final internetServiceProvider = Provider<InternetService>(
-  (ref) => InternetService(),
-);
 final getPatientByPhoneProvider = Provider<GetPatientByPhone>(
   (ref) => GetPatientByPhone(repository: ref.watch(patientRepositoryProvider)),
 );

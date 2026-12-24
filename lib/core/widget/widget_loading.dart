@@ -9,6 +9,11 @@ class WidgetLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Skeletonizer(
+      effect: ShimmerEffect(
+        baseColor: Colors.grey.shade200,
+        highlightColor: Colors.white,
+      ),
+
       enableSwitchAnimation: true,
       enabled: loading,
       child: ListView.builder(
@@ -16,7 +21,7 @@ class WidgetLoading extends StatelessWidget {
         itemCount: 15,
         itemBuilder: (context, index) => Row(
           children: [
-            if (circleWidget) Bone.circle(size: context.mediaSize.width * .15),
+            if (circleWidget) Bone.circle(size: context.mediaSize.width * .13),
 
             Expanded(
               child: Card(

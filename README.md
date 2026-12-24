@@ -8,53 +8,41 @@ The project focuses on maintainable architecture, efficient state management, an
 
 ---
 ## 📱 Screenshots
-Provides sign-in and sign-up interfaces for both doctors and patients.
 
 <p align="center">
-  <img src="assets/screenShots/Signin-Signup.png" width="300" alt="Sign In and Sign Up">
+  <img src="assets/screenShots/banner.png" width="100%" alt="MySen dental clinic app">
 </p>
 
-Displays a list of all available doctors, allowing patients to browse and explore their profiles.
+<p align="center"><b>One app for the clinic and its patients:</b> records, bookings, treatments and payments, with an Arabic right-to-left interface.</p>
 
-<p align="center">
-  <img src="assets/screenShots/Doctors.png" width="300" alt="Doctors">
-</p>
-
-Displays the appointment list with detailed appointment information, along with an interactive dental chart that allows doctors to select treated teeth and add descriptions for each tooth.
-
-<p align="center">
-  <img src="assets/screenShots/DentalChart.png" width="300" alt="Dental Chart">
-</p>
-
-Displays the interface for adding new patient records, along with existing appointments and new appointment booking requests, allowing doctors to review and manage them.
-
-<p align="center">
-  <img src="assets/screenShots/doctorScreen.png" width="300" alt="Doctor Screen">
-</p>
-
-Displays all patient records accessible to the doctor, as well as all doctors associated with each patient.
-
-<p align="center">
-  <img src="assets/screenShots/Doctor-Patient.png" width="300" alt="Doctor Patient">
-</p>
-
-Displays the doctor's profile screen, showing personal information and professional details.
-
-<p align="center">
-  <img src="assets/screenShots/doctorProfile.png" width="300" alt="Doctor Profile">
-</p>
-
-Displays all treatment records and provides an interface for adding new appointments.
-
-<p align="center">
-  <img src="assets/screenShots/Treatment-Appointment.png" width="300" alt="Treatment Appointment">
-</p>
-
-Displays the application theme settings screen, allowing users to customize the app's appearance.
-
-<p align="center">
-  <img src="assets/screenShots/Theme.png" width="300" alt="Application Themes">
-</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+<img src="assets/screenShots/patients.png" width="400" alt="Sign in and patient records">
+<p><b>👥 Patient Records</b><br>Sign in with a phone number. Doctors add, search and manage their own patients, with each doctor’s data kept separate.</p>
+</td>
+<td align="center" valign="top" width="50%">
+<img src="assets/screenShots/payments.png" width="400" alt="Treatment payments">
+<p><b>💳 Treatments &amp; Payments</b><br>Follow a treatment across several visits. Every payment is recorded and the remaining balance is calculated automatically.</p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%">
+<img src="assets/screenShots/dental-chart.png" width="400" alt="Interactive dental chart">
+<p><b>🦷 Interactive Dental Chart</b><br>Select treated teeth on a 32-tooth chart and document each one, giving a clear clinical history at a glance.</p>
+</td>
+<td align="center" valign="top" width="50%">
+<img src="assets/screenShots/booking.png" width="400" alt="Doctors and appointment booking">
+<p><b>📅 Doctors &amp; Booking</b><br>Patients browse doctors and request appointments. Doctors control their availability and accept or reject requests.</p>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%" colspan="2">
+<img src="assets/screenShots/themes.png" width="400" alt="Themes and language">
+<p><b>🎨 Personalization</b><br>Six color themes and multilingual support let every user shape the app around their preference.</p>
+</td>
+</tr>
+</table>
 
 ---
 
@@ -263,9 +251,9 @@ This project was developed to demonstrate practical experience in:
 
 ## 👨‍💻 Developer
 
-**YOUR NAME**
+**ESMAIL ALFAHAD**
 
-Flutter Developer
+Flutter Developer | Mobile Developer
 
 - LinkedIn: www.linkedin.com/in/esmail-alfahad
 
