@@ -1,6 +1,6 @@
 # 🦷 MySen - Dental Clinic Management System
 
-A cross-platform dental clinic management and appointment booking application built with **Flutter and Dart**.
+A **multi-doctor, multi-patient** dental clinic management and appointment booking system built with **Flutter and Dart**. Several dentists work in the same app, each managing their own records, while a patient can be linked to more than one doctor.
 
 MySen connects dentists and patients through dedicated workflows for patient management, appointment scheduling, dental treatment records, and payment tracking.
 
