@@ -10,36 +10,40 @@ The project focuses on maintainable architecture, efficient state management, an
 ## 📱 Screenshots
 
 <p align="center">
-  <img src="assets/screenShots/banner.png" width="100%" alt="MySen dental clinic app">
+  <img src="assets/screenShots/banner.png" width="100%" alt="MySen multi-doctor dental clinic system">
 </p>
 
-<p align="center"><b>One app for the clinic and its patients:</b> records, bookings, treatments and payments, with an Arabic right-to-left interface.</p>
+<p align="center"><b>One system for many doctors and patients:</b> records, bookings, treatments and payments in one app.</p>
 
 <table>
 <tr>
 <td align="center" valign="top" width="50%">
-<img src="assets/screenShots/patients.png" width="400" alt="Sign in and patient records">
-<p><b>👥 Patient Records</b><br>Sign in with a phone number. Doctors add, search and manage their own patients, with each doctor’s data kept separate.</p>
+<img src="assets/screenShots/accounts.png" width="400" alt="accounts">
+<p><b>🔐 Sign In &amp; Doctors</b><br>Sign in with a phone number. Patients browse the doctors and open each profile.</p>
 </td>
 <td align="center" valign="top" width="50%">
-<img src="assets/screenShots/payments.png" width="400" alt="Treatment payments">
-<p><b>💳 Treatments &amp; Payments</b><br>Follow a treatment across several visits. Every payment is recorded and the remaining balance is calculated automatically.</p>
+<img src="assets/screenShots/patients.png" width="400" alt="patients">
+<p><b>👥 Patient Records</b><br>Doctors add, search and manage their own patients, with each doctor’s data kept separate.</p>
 </td>
 </tr>
 <tr>
 <td align="center" valign="top" width="50%">
-<img src="assets/screenShots/dental-chart.png" width="400" alt="Interactive dental chart">
-<p><b>🦷 Interactive Dental Chart</b><br>Select treated teeth on a 32-tooth chart and document each one, giving a clear clinical history at a glance.</p>
+<img src="assets/screenShots/appointments.png" width="400" alt="appointments">
+<p><b>📅 Appointments</b><br>Doctors accept or reject booking requests and review appointments by date.</p>
 </td>
 <td align="center" valign="top" width="50%">
-<img src="assets/screenShots/booking.png" width="400" alt="Doctors and appointment booking">
-<p><b>📅 Doctors &amp; Booking</b><br>Patients browse doctors and request appointments. Doctors control their availability and accept or reject requests.</p>
+<img src="assets/screenShots/treatments.png" width="400" alt="treatments">
+<p><b>💳 Treatments &amp; Payments</b><br>Follow a treatment across visits. Payments are recorded and the remaining balance is calculated automatically.</p>
 </td>
 </tr>
 <tr>
-<td align="center" valign="top" width="50%" colspan="2">
-<img src="assets/screenShots/themes.png" width="400" alt="Themes and language">
-<p><b>🎨 Personalization</b><br>Six color themes and multilingual support let every user shape the app around their preference.</p>
+<td align="center" valign="top" width="50%">
+<img src="assets/screenShots/chart.png" width="400" alt="chart">
+<p><b>🦷 Interactive Dental Chart</b><br>Select treated teeth on a 32-tooth chart and document each one, building a clear clinical history.</p>
+</td>
+<td align="center" valign="top" width="50%">
+<img src="assets/screenShots/themes.png" width="400" alt="themes">
+<p><b>🎨 Personalization</b><br>Six color themes and multilingual support adapt the app to every user.</p>
 </td>
 </tr>
 </table>
